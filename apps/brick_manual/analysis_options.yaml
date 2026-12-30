@@ -9,6 +9,20 @@
 # packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  errors:
+    # Temporary workaround until migrating to package:material_ui
+    # (see https://github.com/bramp/build-along/issues/42).
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`

@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:brick_manual/lego_set_metadata.dart';
 
-const String BASE_URL = 'https://lego.bramp.net';
-const String MANIFEST_URL = '$BASE_URL/manifest.json';
+const String baseUrl = 'https://lego.bramp.net';
+const String manifestUrl = '$baseUrl/manifest.json';
 
 /// Abstract class for a repository that fetches LEGO set data.
 /// This allows for easy mocking in tests.
@@ -24,11 +24,13 @@ class LegoSetRepositoryImpl implements LegoSetRepository {
   @override
   Future<List<String>> fetchManifest() async {
     try {
-      final response = await dio.get(MANIFEST_URL);
+      final response = await dio.get(manifestUrl);
       if (response.statusCode == 200 && response.data is List) {
         return List<String>.from(response.data);
       } else {
-        throw Exception('Failed to load manifest: Status code ${response.statusCode}');
+        throw Exception(
+          'Failed to load manifest: Status code ${response.statusCode}',
+        );
       }
     } on DioException catch (e) {
       throw Exception('Failed to load manifest: $e');
@@ -44,7 +46,7 @@ class LegoSetRepositoryImpl implements LegoSetRepository {
   }) async {
     try {
       final response = await dio.get(
-        '$BASE_URL/$indexUrl',
+        '$baseUrl/$indexUrl',
         options: Options(responseType: ResponseType.bytes),
         onReceiveProgress: onReceiveProgress,
       );
@@ -54,7 +56,9 @@ class LegoSetRepositoryImpl implements LegoSetRepository {
         final List<dynamic> data = json.decode(responseBody);
         return data.map((i) => LegoSetMetadata.fromJson(i)).toList();
       } else {
-        throw Exception('Failed to load index file $indexUrl: Status code ${response.statusCode}');
+        throw Exception(
+          'Failed to load index file $indexUrl: Status code ${response.statusCode}',
+        );
       }
     } on DioException catch (e) {
       throw Exception('Failed to load index file $indexUrl: $e');
