@@ -1,7 +1,4 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:brick_manual/lego_set_metadata.dart';
 import 'package:brick_manual/lego_set_repository.dart';
@@ -91,7 +88,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
-                      child: Text('Error: ${snapshot.error}', style: const TextStyle(color: Colors.red)),
+                      child: Text(
+                        'Error: ${snapshot.error}',
+                        style: const TextStyle(color: Colors.red),
+                      ),
                     ),
                   );
                 } else if (snapshot.hasData) {

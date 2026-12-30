@@ -16,19 +16,25 @@ void main() {
     mockRepository = MockLegoSetRepository();
   });
 
-  testWidgets('HomeScreen loads and displays sets on success', (WidgetTester tester) async {
+  testWidgets('HomeScreen loads and displays sets on success', (
+    WidgetTester tester,
+  ) async {
     // Define our dummy data
     final manifest = ['index-1.json'];
-    final sets1 = [const LegoSetMetadata(set: '1', locale: 'en', name: 'Set 1')];
+    final sets1 = [
+      const LegoSetMetadata(set: '1', locale: 'en', name: 'Set 1'),
+    ];
 
     // Stub the repository methods
     when(mockRepository.fetchManifest()).thenAnswer((_) async => manifest);
-    when(mockRepository.fetchIndexFile(indexUrl: 'index-1.json')).thenAnswer((_) async => sets1);
+    when(
+      mockRepository.fetchIndexFile(indexUrl: 'index-1.json'),
+    ).thenAnswer((_) async => sets1);
 
     // Build our app
-    await tester.pumpWidget(MaterialApp(
-      home: HomeScreen(repository: mockRepository),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(repository: mockRepository)),
+    );
 
     // At the start, we should see a loading indicator.
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -41,14 +47,18 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
-  testWidgets('HomeScreen displays error message on failure', (WidgetTester tester) async {
+  testWidgets('HomeScreen displays error message on failure', (
+    WidgetTester tester,
+  ) async {
     // Stub the fetchManifest method to throw an error.
-    when(mockRepository.fetchManifest()).thenAnswer((_) async => throw Exception('Failed to load'));
+    when(
+      mockRepository.fetchManifest(),
+    ).thenAnswer((_) async => throw Exception('Failed to load'));
 
     // Build our app
-    await tester.pumpWidget(MaterialApp(
-      home: HomeScreen(repository: mockRepository),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(repository: mockRepository)),
+    );
 
     // At the start, we should see a loading indicator.
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -71,12 +81,14 @@ void main() {
 
     // Stub the repository methods
     when(mockRepository.fetchManifest()).thenAnswer((_) async => manifest);
-    when(mockRepository.fetchIndexFile(indexUrl: 'index-1.json')).thenAnswer((_) async => sets);
+    when(
+      mockRepository.fetchIndexFile(indexUrl: 'index-1.json'),
+    ).thenAnswer((_) async => sets);
 
     // Build our app and wait for it to load
-    await tester.pumpWidget(MaterialApp(
-      home: HomeScreen(repository: mockRepository),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(home: HomeScreen(repository: mockRepository)),
+    );
     await tester.pumpAndSettle();
 
     // Initially, both sets should be visible
